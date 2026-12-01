@@ -79,10 +79,8 @@ h1{font:400 clamp(44px,10vw,72px)/1.1 "Sienthas",cursive;text-align:center;margi
 .teambox textarea{display:block;width:100%;margin:12px 0;font:15px/1.5 "DM Sans",sans-serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
 .teambox #tcopy{font:700 16px "DM Sans",sans-serif;color:#fff;background:#024b4e;border:0;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer}
 .teambox #tok{margin:10px 0 0;font-size:15px;color:var(--ink);font-weight:700}
-.teambox #tshare{font:700 17px "DM Sans",sans-serif;color:#fff;background:#7e3a46;border:0;border-radius:999px;padding:14px 22px;min-height:52px;width:100%;cursor:pointer;margin-bottom:10px}
-.teambox #tcopy.ghost{background:transparent;color:#024b4e;border:2px solid #024b4e;width:100%}
+.teambox #tcopy{width:100%}
 .tsteps{margin:0 0 14px;padding-left:22px;font-size:16px;line-height:1.5}
-.timg{display:block;width:140px;height:auto;margin:12px 0 0;border-radius:10px;border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -98,15 +96,13 @@ h1{font:400 clamp(44px,10vw,72px)/1.1 "Sienthas",cursive;text-align:center;margi
   <section class="teambox" id="teambox" hidden>
     <h2>Für Beraterinnen: Text für deine Kundinnen</h2>
     <ol class="tsteps">
-      <li>Tippe auf <b>Bild + Text teilen</b>.</li>
-      <li>Wähle <b>WhatsApp</b> und deine Gruppe.</li>
-      <li>Tippe unter dem Bild ins Textfeld, dann <b>Einfügen</b> und senden.</li>
+      <li>Tippe auf <b>Text kopieren</b>.</li>
+      <li>Geh in WhatsApp in deine Gruppe.</li>
+      <li>Lange ins Schreibfeld drücken, <b>Einfügen</b> antippen und senden.</li>
     </ol>
     <label for="tday">Türchen</label> <select id="tday"></select>
-    <img id="timg" class="timg" alt="Türchenbild" width="900" height="1125">
     <textarea id="ttext" rows="11" readonly></textarea>
-    <button id="tshare">Bild + Text teilen</button>
-    <button id="tcopy" class="ghost">Nur Text kopieren</button>
+    <button id="tcopy">Text kopieren</button>
     <p id="tok" role="status"></p>
   </section>
   <ul class="grid" id="grid" aria-label="24 Türchen"></ul>
@@ -180,19 +176,12 @@ const SAY=["24 kleine Genussmomente warten auf dich. Wie schön, dass du dabei b
 const REZ=["Dickmilchkuchen", "Winter-Apfel-Salat", "Zitronen-Spaghetti mit Knobi-Garnelen", "Ofengemüse mit Hähnchenbrust und Potato Paul", "Eier-Remoulade mit Eggstra Legger", "Schichtdessert mit Cassis Creme", "Kräuterschmand mit Knobi Genuss Salz", "Reispfanne und Knusperwraps", "Balsamico-Schmorhähnchen", "Tomatencremesuppe", "Pizza-Gnocchi", "Käsespätzle-Pfanne", "Streuseltaler mit Weihnachtscreme", "Feldsalat mit Trauben und Cashews", "Kartoffelspalten und Schweinemedaillons", "Sweet Chili Sauce mit Yuzu Peach", "Knusperhähnchen vom James", "Knollenknaller-Kartoffel-Carbonara", "Hot Sweet Bacon Jam", "Tomaten-Reis-Suppe mit Hackbällchen", "Ofen-Feta mit Trauben und Walnüssen", "Feta-Herzen mit Garten Glück", "Schweinefilet in Schalotten-Rahmsoße", "Orecchiette mit Bruschetta-Wild-Garlic-Pesto"];
 const TEASE=["Heute geht's endlich los! 24 Tage voller Vorfreude liegen vor uns 💛 Was sich heute dahinter versteckt? Schau selbst nach 🤫", "Mach dir einen warmen Tee und kuschel dich ein. Heute wartet eine kleine Überraschung auf dich. Neugierig? 😊", "Heute gibt es etwas, das nach Zuhause schmeckt. Ich verrate noch nichts. Tipp aufs Türchen und lass dich überraschen ✨", "Ein Freitag zum Gemütlichmachen. Hinter dem Türchen duftet es schon. Schau mal rein 😋", "Heute Abend kommen die Stiefel vor die Tür 🥾 Was sich heute dahinter versteckt? Schau selbst nach 🤫", "Einen wunderschönen 2. Advent und einen fröhlichen Nikolaustag! 🕯️🕯️🎅 Heute wartet eine kleine Überraschung auf dich. Neugierig? 😊", "Neue Woche, neue Vorfreude 💛 Ich verrate noch nichts. Tipp aufs Türchen und lass dich überraschen ✨", "Heute gibt es gleich doppelten Genuss. Hinter dem Türchen duftet es schon. Schau mal rein 😋", "Zünd dir eine Kerze an und gönn dir diesen kleinen Moment 🕯️ Was sich heute dahinter versteckt? Schau selbst nach 🤫", "Draußen wird es früh dunkel, drinnen umso gemütlicher. Heute wartet eine kleine Überraschung auf dich. Neugierig? 😊", "Endlich Freitag! Zeit, das Wochenende genussvoll einzuläuten. Ich verrate noch nichts. Tipp aufs Türchen und lass dich überraschen ✨", "Ein Samstag zum Wohlfühlen 💛 Hinter dem Türchen duftet es schon. Schau mal rein 😋", "Einen besinnlichen 3. Advent! 🕯️🕯️🕯️ Zeit für etwas Süßes zum Kaffee ☕ Was sich heute dahinter versteckt? Schau selbst nach 🤫", "Nach dem Adventswochenende darf es heute frisch und leicht sein 🌿 Heute wartet eine kleine Überraschung auf dich. Neugierig? 😊", "Heute wird es herzhaft und richtig festlich. Ich verrate noch nichts. Tipp aufs Türchen und lass dich überraschen ✨", "Heute wird es fruchtig und ein bisschen frech. Hinter dem Türchen duftet es schon. Schau mal rein 😋", "Knusprig, goldbraun, einfach zum Verlieben. Was sich heute dahinter versteckt? Schau selbst nach 🤫", "Das letzte Adventswochenende steht vor der Tür. Zeit für ein richtiges Wohlfühlessen 💛 Heute wartet eine kleine Überraschung auf dich. Neugierig? 😊", "Süß, würzig, unwiderstehlich… Ich verrate noch nichts. Tipp aufs Türchen und lass dich überraschen ✨", "Einen wunderschönen 4. Advent! 🕯️🕯️🕯️🕯️ Alle Kerzen brennen. Hinter dem Türchen duftet es schon. Schau mal rein 😋", "Heute ist die längste Nacht des Jahres. Ab morgen wird es wieder heller ✨ Was sich heute dahinter versteckt? Schau selbst nach 🤫", "Nur noch zweimal schlafen! 🎄 Heute wartet eine kleine Überraschung auf dich. Neugierig? 😊", "Die Geschenke sind (fast) alle eingepackt? Dann gönn dir jetzt eine kleine Pause 🎁 Ich verrate noch nichts. Tipp aufs Türchen und lass dich überraschen ✨", "Das letzte Türchen ist offen! 🎁 Danke, dass du den ganzen Advent mit mir genossen hast ❤️ Schau ein letztes Mal rein 😊"];
 const txt=n=>`Guten Morgen! 🎄\n\nTürchen ${n} ist offen ✨\n„${SAY[n-1]}“\n\n${TEASE[n-1]}\n\nHier geht's zum Adventskalender:\n${LINK}`;
-let tfile=null;
-const loadDay=async n=>{$('ttext').value=txt(n);$('timg').src='img/d'+n+'.jpg';$('tok').textContent='';tfile=null;
-  try{const r=await fetch('img/d'+n+'.jpg');const bl=await r.blob();tfile=new File([bl],'Tuerchen-'+n+'.jpg',{type:'image/jpeg'})}catch(e){}};
+const loadDay=n=>{$('ttext').value=txt(n);$('tok').textContent=''};
 const showTeam=()=>{const on=location.hash==='#team';$('teambox').hidden=!on;
   if(on&&!$('tday').options.length){$('tday').innerHTML=Array.from({length:24},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');$('tday').value=String(todayN||1);loadDay(+$('tday').value)}};
 $('tday').onchange=()=>loadDay(+$('tday').value);
 const copyText=async()=>{const t=$('ttext').value;try{await navigator.clipboard.writeText(t);return true}catch(e){$('ttext').focus();$('ttext').select();return false}};
 $('tcopy').onclick=async()=>{$('tok').textContent=(await copyText())?'Text kopiert! Jetzt in WhatsApp einfügen.':'Text ist markiert, jetzt kopieren.'};
-$('tshare').onclick=async()=>{const ok=await copyText();
-  if(tfile&&navigator.canShare&&navigator.canShare({files:[tfile]})){
-    $('tok').textContent='Text ist kopiert. Wähle jetzt WhatsApp.';
-    try{await navigator.share({files:[tfile]});$('tok').textContent='Geschafft? Dann unter dem Bild einfügen und senden 😊'}catch(e){$('tok').textContent='Abgebrochen. Tippe einfach nochmal.'}
-  }else{window.open('img/d'+$('tday').value+'.jpg','_blank');$('tok').textContent=(ok?'Text ist kopiert. ':'')+'Bild lange antippen und sichern, dann in WhatsApp senden und den Text einfügen.'}};
 addEventListener('hashchange',showTeam);showTeam();
 }
 </script>
