@@ -47,6 +47,8 @@ textarea{min-height:90px}
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
 var v=function(id){return document.getElementById(id).value.trim()};
 var t='Hallo Sanne, ich interessiere mich für eine Genussrunde.\n\nName: '+v('name')+'\nWohnort: '+v('ort')+'\nFormat: '+v('format')+'\nPersonen: '+v('gaeste')+'\nWunschzeitraum: '+v('zeit')+(v('msg')?'\n\n'+v('msg'):'');
-location.href='https://wa.me/491605623490?text='+encodeURIComponent(t);});
+try{window.goatcounter.count({path:'anfrage-gesendet-'+v('format'),title:'Genussrunde Anfrage',event:true})}catch(x){}
+setTimeout(function(){location.href='https://wa.me/491605623490?text='+encodeURIComponent(t);},300);});
 </script>
+<script data-goatcounter="https://sannekocht.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </main></body></html>
