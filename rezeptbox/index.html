@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Rezeptbox der Genussfreunde</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f7f5;color:#1f2a24;font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{width:min(340px,calc(100vw - 48px));text-align:center;padding:24px 0}
+img{width:170px;height:170px;border-radius:50%;background:#fff}
+h1{font-size:20px;color:#024b4e;margin:16px 0 4px}p{margin:0 0 16px;color:#55605a}
+form{display:grid;gap:10px;text-align:left}label{font-weight:600;font-size:14px}
+input{font:inherit;padding:11px 12px;border:1px solid #c9d3ce;border-radius:10px;width:100%;box-sizing:border-box}
+button{font:inherit;font-weight:700;padding:12px;border:0;border-radius:10px;background:#762746;color:#fff;cursor:pointer}
+input:focus-visible,button:focus-visible{outline:2px solid #762746;outline-offset:2px}[hidden]{display:none!important}
+</style></head><body><main>
+<img src="../advent/img/genussfreunde-logo.png" alt="Genussfreunde Team van Steegen">
+<h1>Rezeptbox der Genussfreunde</h1><p id="t" aria-live="polite">Einen Moment, die Rezeptbox wird geöffnet.</p>
+<form id="f" hidden><label for="p">Passwort</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false"><button>Öffnen</button></form>
+</main><script>
+(async()=>{
+if(location.protocol==="http:"&&!/^(127\.|localhost)/.test(location.hostname)){location.protocol="https:";return}
+const $=i=>document.getElementById(i),M="gf-rezeptbox-schluessel";
+const merk=v=>{try{if(v===undefined)return localStorage.getItem(M);v?localStorage.setItem(M,v):localStorage.removeItem(M)}catch(e){return null}};
+let daten;
+async function auf(pw){
+ if(!daten){const r=await fetch("inhalt.bin",{cache:"no-cache"});if(!r.ok)throw new Error("netz");daten=await r.arrayBuffer()}
+ const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+ const a=await crypto.subtle.deriveKey({name:"PBKDF2",salt:daten.slice(0,16),iterations:600000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"]);
+ let h;try{h=await crypto.subtle.decrypt({name:"AES-GCM",iv:daten.slice(16,28)},a,daten.slice(28))}catch(e){return false}
+ merk(pw);history.replaceState(null,"",location.pathname);
+ document.open();document.write(new TextDecoder().decode(h));document.close();return true}
+const frage=t=>{$("t").textContent=t;$("f").hidden=false};
+const NETZ="Die Rezeptbox konnte nicht geladen werden. Bitte prüfe dein Internet und lade die Seite neu.";
+$("f").onsubmit=async e=>{e.preventDefault();const v=$("p").value.trim();if(!v)return;$("t").textContent="Einen Moment …";
+ try{if(!await auf(v))frage("Das Passwort stimmt leider nicht.")}catch(x){frage(NETZ)}};
+let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+try{for(const v of[h,merk()])if(v&&await auf(v))return;merk("")}catch(x){$("t").textContent=NETZ;return}
+frage("Bitte gib das Passwort ein oder öffne den Link, den du von Sanne bekommen hast.")})();
+</script></body></html>
