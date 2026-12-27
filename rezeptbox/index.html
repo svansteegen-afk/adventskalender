@@ -4,28 +4,28 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <title>Rezeptbox der Genussfreunde</title>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f7f5;color:#1f2a24;font:16px/1.5 system-ui,-apple-system,sans-serif}
-main{width:min(400px,calc(100vw - 48px));text-align:center;padding:24px 0}
-img{width:170px;height:170px;border-radius:50%;background:#fff}
-h1{font-size:20px;color:#024b4e;margin:16px 0 4px}p{margin:0 0 16px;color:#55605a}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#f6f7f5;color:#1f2a24;font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{width:min(400px,calc(100vw - 48px));text-align:center;padding:12px 0}
+img{width:104px;height:104px;border-radius:50%;background:#fff}
+h1{font-size:20px;color:#024b4e;margin:8px 0 2px}p{margin:0 0 12px;line-height:1.4;color:#55605a}
 form{display:grid;gap:10px;text-align:left}label{font-weight:600;font-size:14px}
 input{font:inherit;padding:11px 12px;border:1px solid #c9d3ce;border-radius:10px;width:100%;box-sizing:border-box}
 button{font:inherit;font-weight:700;padding:12px;border:0;border-radius:10px;background:#762746;color:#fff;cursor:pointer}
 input:focus-visible,button:focus-visible{outline:2px solid #762746;outline-offset:2px}[hidden]{display:none!important}
-ol{list-style:none;margin:0 0 20px;padding:0;text-align:left;display:grid;gap:12px}
+ol{list-style:none;margin:0 0 12px;padding:0;text-align:left;display:grid;gap:8px;line-height:1.35}
 li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}li b{display:block;color:#024b4e}
 li i{font-style:normal;font-weight:700;width:32px;height:32px;border-radius:50%;background:#f5e9ee;color:#762746;display:grid;place-items:center}
-#los{width:100%;font-size:17px;padding:14px}#los:disabled{opacity:.6;cursor:progress}.wichtig{text-align:left;background:#f5e9ee;color:#4d1a2f;border-radius:10px;padding:12px 14px;font-size:15px}.klein{font-size:14px;margin:14px 0 0}
+#los{width:100%;font-size:17px;padding:14px}#los:disabled{opacity:.6;cursor:progress}.wichtig{text-align:left;background:#f5e9ee;color:#4d1a2f;border-radius:10px;padding:10px 12px;font-size:14px}.klein{font-size:13px;margin:8px 0 0}
+@media(max-height:645px){main{padding:6px 0}img{width:60px;height:60px}h1{margin-top:4px;font-size:18px}p{margin-bottom:8px;font-size:15px}ol{gap:5px;margin-bottom:8px;font-size:15px}.wichtig{padding:8px 10px;font-size:13px}#los{padding:11px}.klein{margin:5px 0 0;font-size:13px}}
 </style></head><body><main>
 <img src="../advent/img/genussfreunde-logo.png" alt="Genussfreunde Team van Steegen">
-<h1>Rezeptbox der Genussfreunde</h1><div id="w" hidden><p>Hier machst du aus deinem Rezept in wenigen Minuten eine fertige Karte in unserem gemeinsamen Layout.</p>
-<ol><li><i>1</i><span><b>Rezept einfügen</b>Text hineinkopieren oder eintippen. Zutaten und Zubereitung werden einsortiert.</span></li>
-<li><i>2</i><span><b>Foto und Logo dazu</b>Dein eigenes Foto und, wenn du magst, dein eigenes Teamlogo.</span></li>
-<li><i>3</i><span><b>Karte speichern</b>Als PDF zum Drucken oder als Bild für WhatsApp und Instagram.</span></li></ol>
-<p class="wichtig"><b>Wichtig: Die Rezeptbox ist kein Archiv.</b> Deine Rezepte bleiben hier nur eine gewisse Zeit gespeichert. Lade dir deshalb jede fertige Karte als PDF oder Bild herunter, bevor du das nächste Rezept eingibst.</p>
-<p class="wichtig"><b>Nur für uns:</b> Der Link ist nur für unsere Gruppe gedacht. Bitte gib ihn nicht weiter.</p>
+<h1>Rezeptbox der Genussfreunde</h1><div id="w" hidden><p>In wenigen Minuten vom Rezept zur fertigen Karte in unserem gemeinsamen Layout.</p>
+<ol><li><i>1</i><span><b>Rezept einfügen</b>Text hineinkopieren oder eintippen.</span></li>
+<li><i>2</i><span><b>Foto und Logo dazu</b>Dein Foto und gerne dein Logo.</span></li>
+<li><i>3</i><span><b>Karte speichern</b>Als PDF oder als Bild.</span></li></ol>
+<p class="wichtig"><b>Wichtig: Die Rezeptbox ist kein Archiv.</b> Rezepte bleiben nur eine gewisse Zeit gespeichert. Lade dir jede fertige Karte herunter, bevor du das nächste Rezept eingibst.</p>
 <button type="button" id="los">Los geht’s</button>
-<p class="klein">Mitmachen ist freiwillig. Niemand sieht deine Rezepte, bis du sie selbst teilst.</p></div>
+<p class="klein">Link bitte nicht weitergeben.</p></div>
 <p id="t" aria-live="polite">Einen Moment, bitte.</p>
 <form id="f" hidden><label for="p">Passwort</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false"><button>Öffnen</button></form>
 </main><script>
